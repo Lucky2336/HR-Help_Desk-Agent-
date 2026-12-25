@@ -63,6 +63,14 @@ PeopleOps combines **Retrieval-Augmented Generation (RAG)** with **LangGraph** a
 
 ---
 
+## hardest part
+
+The hardest part was separating policy retrieval from employee-specific database access while keeping the employee identity bound to the authenticated session. The agent must not trust an employee ID typed into chat: the backend validates the signed demo session, then calls a narrowly scoped MCP tool using that identity. I also had to ensure that retrieved policy passages are the only source for policy answers and that the UI displays citations.
+
+## what I would improve
+
+For a production version, I would replace demo login with Supabase Auth or company SSO and enforce Row Level Security in PostgreSQL, add audit trails and rate limiting, connect the mock ticket tool to an approved service desk such as monday.com, and add retrieval evaluation/reranking against the employer's real HR and IT policy corpus. I would also run authenticated end-to-end security tests with the target deployment environment.
+
 ## How to Use the Application
 
 ### 1. Sign in with a demo account
